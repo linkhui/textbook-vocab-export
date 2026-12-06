@@ -98,11 +98,11 @@ python scripts/csv_to_docx_table.py 词表.csv --preset words \
 
 **输入** —— 外研版《选择性必修 第一册》P70，Unit 1 词表，教材原页的双栏排版：
 
-![教材原页：Unit 1 词表](example/Unit1.png)
+<a href="example/Unit1.png"><img src="example/Unit1.png" width="560" alt="教材原页：Unit 1 词表"></a>
 
 **输出** —— 导出后的打印稿，A4 双栏、10pt、右侧留一列打钩位：
 
-![导出后的打印稿](example/unit1_words.png)
+<a href="example/unit1_words.png"><img src="example/unit1_words.png" width="560" alt="导出后的打印稿"></a>
 
 ## 文件结构
 
