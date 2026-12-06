@@ -161,4 +161,6 @@ textbook-vocab-export/
 
 ## License
 
-未指定。使用前请先确认。
+[MIT](LICENSE) © 2026 linkhui
+
+可自由使用、修改、分发、商用，保留版权声明即可。
