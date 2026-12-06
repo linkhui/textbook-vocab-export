@@ -102,7 +102,7 @@ python scripts/check_csv.py 词表.csv --txt Unit1_Reading.txt Unit1_Listening.t
 
 ### 第 4 步 出打印稿
 
-配合 [`csv-to-print-docx`](https://github.com/linkhui) 使用：
+配合另一个 skill `csv-to-print-docx`（A4 双栏打印稿排版器，未单独发布）使用：
 
 ```bash
 python csv_to_docx_table.py 词表.csv --preset words \
