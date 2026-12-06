@@ -68,12 +68,14 @@ python scripts/check_csv.py 词表.csv --txt Unit1_Reading_p70-73.txt Unit1_List
 
 ### 第 4 步 出打印稿
 
-调用 `csv-to-print-docx` skill 的脚本（同为用户级 skill）：
+用本 skill 自带的排版脚本（从 `csv-to-print-docx` skill 复制而来，无需外部依赖）：
 
 ```bash
-python <csv-to-print-docx>/scripts/csv_to_docx_table.py 词表.csv --preset words \
+python scripts/csv_to_docx_table.py 词表.csv --preset words \
     --title "选择性必修一 Unit 1 词汇（P70-P73、P84）" -o 词表.docx
 ```
+
+> 该脚本支持 `--preset words`（带打钩列）和 `--preset phrases`（词组表）。如果需要合并多段打印稿、批量出稿、挖空版等进阶功能，改用 `csv-to-print-docx` skill 里的完整版脚本。
 
 出稿后**逐格核对**，不要只看「已生成」：
 

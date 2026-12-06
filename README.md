@@ -45,13 +45,16 @@ git clone https://github.com/linkhui/textbook-vocab-export.git \
   ~/.workbuddy-ai/skills/textbook-vocab-export
 ```
 
-依赖 `pymupdf`：
+依赖两个第三方包：
 
 ```bash
-pip install pymupdf
+pip install pymupdf python-docx
 ```
 
-> 脚本只用了标准库 + pymupdf，没有别的依赖。`check_csv.py` 是纯标准库。
+- `pymupdf` — `extract_columns.py` 读 PDF 用
+- `python-docx` — `csv_to_docx_table.py` 生成 Word 用
+
+`check_csv.py` 是纯标准库，不需要额外安装。除这两个 Python 包外，本 skill 不依赖任何其他 skill。
 
 ## 用法
 
@@ -102,12 +105,14 @@ python scripts/check_csv.py 词表.csv --txt Unit1_Reading.txt Unit1_Listening.t
 
 ### 第 4 步 出打印稿
 
-配合另一个 skill `csv-to-print-docx`（A4 双栏打印稿排版器，未单独发布）使用：
+用仓库自带的排版脚本（从 `csv-to-print-docx` skill 复制而来，无需安装其他 skill）：
 
 ```bash
-python csv_to_docx_table.py 词表.csv --preset words \
+python scripts/csv_to_docx_table.py 词表.csv --preset words \
     --title "选择性必修一 Unit 1 词汇（P70-P73、P84）" -o 词表.docx
 ```
+
+> 支持 `--preset words`（带打钩列）和 `--preset phrases`（词组表）。需要合并多段、批量出稿、挖空版等进阶功能时，改用 `csv-to-print-docx` skill 的完整版。
 
 出稿后逐格核对 CSV 与 docx，差异必须为 0。
 
@@ -134,7 +139,8 @@ textbook-vocab-export/
 │   └── csv-rules.md              # 字段定义、释义写法、命名规范
 └── scripts/
     ├── extract_columns.py        # 双栏提取器（探路 + 提取）
-    └── check_csv.py              # 正反双向校验
+    ├── check_csv.py              # 正反双向校验
+    └── csv_to_docx_table.py      # A4 双栏打印稿排版器
 ```
 
 ## 适用范围
